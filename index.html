@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ترجمة صوتية مباشرة من العربية إلى الإنجليزية">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>المترجم الصوتي المباشر</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">↔</span><div><strong>المترجم الصوتي</strong><small>ترجمة مباشرة • عربي ⇄ إنجليزي</small></div></div>
+  <div class="status"><i id="statusDot"></i><span id="statusText">جاهز للاتصال</span></div>
+</header>
+<main class="layout">
+  <aside class="sidebar">
+    <button id="newConversation" class="primary wide">＋ محادثة جديدة</button>
+    <div class="side-title">المحادثات السابقة</div><div id="historyList" class="history-list"></div><div class="side-title">الجلسة الحالية</div>
+    <div id="conversationName" class="conversation-name">محادثة جديدة</div>
+    <p class="privacy-note">تُحفظ النصوص والترجمات في قاعدة بيانات الخادم. لا يتم حفظ الصوت الخام افتراضياً.</p>
+    <div class="side-title">إعدادات الصوت</div>
+    <label class="setting">اللغة المنطوقة<select id="sourceLanguage"><option value="ar">العربية</option></select></label>
+    <label class="setting">اللغة المترجم إليها<select id="targetLanguage"><option value="en">الإنجليزية</option></select></label>
+    <label class="setting">سرعة النطق <span id="rateValue">1.0×</span><input id="speechRate" type="range" min=".7" max="1.3" step=".1" value="1"></label>
+    <label class="setting">صوت النطق<select id="voiceSelect"><option value="">الصوت الافتراضي</option></select></label>
+    <button id="clearView" class="secondary wide">مسح العرض الحالي</button>
+  </aside>
+
+  <section class="workspace">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">◉</div><h1>تحدث بالعربية، واقرأ الترجمة فوراً</h1>
+      <p>اضغط على زر الميكروفون وابدأ الحديث. ستظهر العبارات العربية وترجمتها الإنجليزية في سجل المحادثة.</p>
+    </div>
+    <div id="transcript" class="transcript" aria-live="polite"></div>
+    <div class="control-panel">
+      <div class="mic-wrap"><button id="micButton" class="mic" aria-label="بدء التسجيل">🎙</button></div>
+      <strong id="micLabel">اضغط لبدء الترجمة المباشرة</strong>
+      <span class="hint">اسمح للمتصفح باستخدام الميكروفون عند الطلب</span>
+      <div class="controls">
+        <button id="stopButton" class="secondary" disabled>إيقاف</button>
+        <button id="speakAllButton" class="secondary">قراءة آخر ترجمة</button>
+        <button id="copyButton" class="secondary">نسخ النصوص</button>
+        <button id="downloadButton" class="secondary">تنزيل TXT</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>يحتاج الميكروفون إلى HTTPS عند استخدام عنوان خادم عبر الإنترنت.</footer>
+<script src="/static/app.js" defer></script>
+</body></html>
